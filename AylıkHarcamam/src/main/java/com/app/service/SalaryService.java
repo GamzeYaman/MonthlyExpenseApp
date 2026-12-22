@@ -1,9 +1,8 @@
 package com.app.service;
 
-import com.app.dto.DetailOfSalaryArrangementDto;
+import com.app.dto.SalaryDto;
 import com.app.dto.SalarySaveDto;
-
-import java.time.Month;
+import com.app.dto.SalarySearchDto;
 
 public interface SalaryService {
 
@@ -11,5 +10,5 @@ public interface SalaryService {
 
     String updateSalary(Long salaryId, SalarySaveDto salarySaveDto);
 
-    DetailOfSalaryArrangementDto showArrangementOfSalary(String citizenId, Month debtMonth, short debtYear);
+    SalaryDto getSalaryInfo(SalarySearchDto salarySearchDto);
 }

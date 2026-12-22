@@ -5,6 +5,7 @@ import com.app.dto.CitizenDto;
 import com.app.dto.CitizenSaveDto;
 import com.app.dto.CitizenUpdateDto;
 import com.app.service.CitizenService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -17,7 +18,7 @@ public class CitizenController {
     private final CitizenService citizenService;
 
     @PostMapping
-    public ResponseEntity<RestResponse<String>> saveCitizen(@RequestBody CitizenSaveDto citizenSaveDto) {
+    public ResponseEntity<RestResponse<String>> saveCitizen(@Valid @RequestBody CitizenSaveDto citizenSaveDto) {
         return ResponseEntity.ok(RestResponse.of(citizenService.saveCitizen(citizenSaveDto)));
     }
 

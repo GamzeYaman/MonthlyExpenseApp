@@ -9,5 +9,5 @@ public interface SalaryRepository extends JpaRepository<Salary, Long> {
 
     boolean existsBySalaryMonthAndSalaryYearAndCitizen_Id(Month salaryMonth, int salaryYear, String citizenId);
 
-    Salary findByCitizenId(String citizenId);
+    Salary findByCitizenIdAndSalaryYearAndSalaryMonth(String citizenId, int salaryYear, Month month);
 }

@@ -2,6 +2,7 @@ package com.app.converter;
 
 import com.app.common.mapper.CommonMapper;
 import com.app.dto.DetailOfSalaryArrangementDto;
+import com.app.dto.SalaryDto;
 import com.app.dto.SalarySaveDto;
 import com.app.entity.Salary;
 import org.mapstruct.*;
@@ -17,12 +18,15 @@ public interface SalaryMapper {
 
     SalaryMapper INSTANCE = Mappers.getMapper(SalaryMapper.class);
 
-    @Mapping(target = "salaryMonth", source = "salaryMonth", qualifiedByName = "getMonth")
+    @Mapping(target = "salaryMonth", source = "salaryMonth")
     @Mapping(target = "citizen.id", source = "citizenId")
     Salary convertToSalaryFromSalarySaveDto(SalarySaveDto salarySaveDto);
 
-    @Mapping(target = "salaryMonth", source = "salaryMonth", qualifiedByName = "getMonth")
+    @Mapping(target = "salaryMonth", source = "salaryMonth")
     Salary updateSalaryFromDto(SalarySaveDto salarySaveDto, @MappingTarget Salary salary);
+
+    @Mapping(target = "salaryMonth", source = "salaryMonth", qualifiedByName = "getMonthName")
+    SalaryDto convertToSalaryDto(Salary salary);
 
     @Mappings(value = {
          @Mapping(target = "month", source = "salary.salaryMonth", qualifiedByName = "getMonthName"),

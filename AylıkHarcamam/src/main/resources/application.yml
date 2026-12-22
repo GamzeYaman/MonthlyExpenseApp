@@ -3,7 +3,7 @@ spring:
         name: monthly_expense_backend
     datasource:
         password: bangtan
-        url: jdbc:postgresql://localhost:5432/MonthlyExpense
+        url: jdbc:postgresql://localhost:5432/monthlyexpense
         username: postgres
     jpa:
         show-sql: true

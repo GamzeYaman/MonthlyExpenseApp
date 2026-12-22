@@ -1,14 +1,13 @@
 package com.app.controller;
 
 import com.app.common.RestResponse;
-import com.app.dto.DetailOfSalaryArrangementDto;
+import com.app.dto.SalaryDto;
 import com.app.dto.SalarySaveDto;
+import com.app.dto.SalarySearchDto;
 import com.app.service.SalaryService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
-import java.time.Month;
 
 @RestController
 @RequiredArgsConstructor
@@ -27,8 +26,13 @@ public class SalaryController {
         return ResponseEntity.ok(RestResponse.of(salaryService.updateSalary(salaryId, salarySaveDto)));
     }
 
-    @GetMapping
-    public ResponseEntity<RestResponse<DetailOfSalaryArrangementDto>> getArrangementOfSalary(@RequestParam String citizenId, @RequestParam Month debtMonth, @RequestParam short debtYear) { //TODO parametreler dto olarak alınabilir
-        return ResponseEntity.ok(RestResponse.of(salaryService.showArrangementOfSalary(citizenId, debtMonth, debtYear)));
+    @PostMapping("/{citizenId}/{salaryYear}-{salaryMonth}")
+    public ResponseEntity<RestResponse<SalaryDto>> getSalaryInfo(
+            @RequestBody SalarySearchDto salarySearchDto,
+            @PathVariable String citizenId,
+            @PathVariable short salaryYear,
+            @PathVariable int salaryMonth
+    ) {
+        return ResponseEntity.ok(RestResponse.of(salaryService.getSalaryInfo(salarySearchDto)));
     }
 }
